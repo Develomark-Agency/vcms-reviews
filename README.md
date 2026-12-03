@@ -7,8 +7,10 @@ Editors paste the business's Google Maps link and a [SerpApi](https://serpapi.co
 ## Install
 
 ```sh
-bun add https://github.com/Develomark-Agency/vcms-reviews/releases/download/v0.1.0/vcms-reviews-0.1.0.tgz
+bun add github:Develomark-Agency/vcms-reviews#v0.1.0
 ```
+
+Leave off `#v0.1.0` to track `main`. The package is TypeScript source with no build step: the site's Vite build compiles it like the site's own code.
 
 Needs `vibe-cms` 0.7.1 or later, `react` 19 and `zod` 4, which a Vibe CMS site already has.
 
@@ -106,7 +108,10 @@ Everything the editor page does is a plugin action, so the CLI and agents can do
 
 ## Releasing
 
+Bump `version` in `package.json`, commit, then tag and push:
+
 ```sh
-bun run build && bun pm pack
-gh release create v<version> vcms-reviews-<version>.tgz
+git tag v<version> && git push --tags
 ```
+
+Sites move to it by changing the `#v…` in their `package.json` and running `bun install`.

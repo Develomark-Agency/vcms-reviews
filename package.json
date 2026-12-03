@@ -9,25 +9,16 @@
     "url": "git+https://github.com/Develomark-Agency/vcms-reviews.git"
   },
   "files": [
-    "dist",
     "src",
     "README.md"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./server": {
-      "types": "./dist/server.d.ts",
-      "default": "./dist/server.js"
-    }
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
-    "lint": "oxlint",
-    "prepack": "bun run build"
+    "lint": "oxlint"
   },
   "peerDependencies": {
     "react": "^19",
