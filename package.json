@@ -1,0 +1,47 @@
+{
+  "name": "vcms-reviews",
+  "version": "0.1.0",
+  "description": "Google reviews for Vibe CMS sites: synced through SerpApi into D1, tagged and hidden in the editor, read by the site.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Develomark-Agency/vcms-reviews.git"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "lint": "oxlint",
+    "prepack": "bun run build"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "vibe-cms": ">=0.7.1",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261112.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/react": "^19.3.0",
+    "oxlint": "^1.93.0",
+    "react": "^19.3.1",
+    "typescript": "^7.1.0-beta",
+    "vibe-cms": "https://github.com/Develomark-Agency/vibe-cms/releases/download/v0.7.1/vibe-cms-0.7.1.tgz",
+    "zod": "^4.6.7"
+  }
+}
