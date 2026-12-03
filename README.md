@@ -79,7 +79,7 @@ Review photos are Google image URLs; size them with `reviewImage(url, size, squa
 `ReviewTags` is a field widget that shows the tags in use as toggle buttons:
 
 ```ts
-import { v } from "vibe-cms";
+import v from "vibe-cms/schema";
 import { ReviewTags } from "vcms-reviews";
 
 tags: v.array(v.text(), {
